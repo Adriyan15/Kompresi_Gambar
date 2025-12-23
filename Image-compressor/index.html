@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🖼 Image Compressor Online</h1>
+    <p>
+      Aplikasi ini memungkinkan pengguna mengompres gambar langsung di browser
+      tanpa mengunggah file ke server.
+    </p>
+
+    <!-- UPLOAD -->
+    <label><strong>Pilih Gambar</strong></label>
+    <input type="file" id="upload" accept="image/*">
+
+    <!-- PREVIEW HASIL -->
+    <canvas id="canvasAfter"></canvas>
+
+    <div class="controls">
+
+      <!-- QUALITY -->
+      <label for="quality">Kualitas Gambar (%)</label>
+      <input type="range" id="quality" min="10" max="100" value="70">
+
+      <!-- INDIKATOR -->
+      <div class="indicator">
+        <span id="estimateText">Perkiraan pengurangan ukuran: 30%</span>
+        <span id="estimateSizeText"></span>
+        <div class="progress-wrapper">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <!-- RESIZE -->
+      <label for="maxWidth">Lebar Maksimum (px)</label>
+      <input type="number" id="maxWidth" placeholder="Contoh: 800">
+
+      <!-- FORMAT -->
+      <label for="format">Format Output</label>
+      <select id="format">
+        <option value="jpeg">JPEG (Direkomendasikan)</option>
+        <option value="png">PNG (Lossless)</option>
+        <option value="webp">WebP (Paling Efisien)</option>
+      </select>
+
+      <!-- INFO -->
+      <p id="infoBefore"></p>
+      <p id="infoAfter"></p>
+      <p id="statusText"></p>
+
+      <!-- ACTION -->
+      <button id="compressBtn" disabled>Kompres & Download</button>
+      <button id="resetBtn">Reset</button>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
